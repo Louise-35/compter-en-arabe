@@ -21,82 +21,85 @@
 }
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 html, body { height: 100%; }
-body {
-  font-family: 'Sora', sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  min-height: 100vh;
-  overflow-x: hidden;
-}
+body { font-family: 'Sora', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden; }
 .blob { position: fixed; border-radius: 50%; pointer-events: none; z-index: 0; filter: blur(80px); }
 .blob1 { width: 400px; height: 400px; top: -150px; right: -100px; background: radial-gradient(circle, rgba(232,184,75,0.12), transparent 70%); }
 .blob2 { width: 350px; height: 350px; bottom: -100px; left: -80px; background: radial-gradient(circle, rgba(78,205,196,0.1), transparent 70%); }
 
 .app { position: relative; z-index: 1; max-width: 480px; margin: 0 auto; padding-bottom: 90px; }
 
-.header { padding: 28px 20px 0; display: flex; flex-direction: column; align-items: center; }
+/* HEADER */
+.header { padding: 24px 20px 0; display: flex; flex-direction: column; align-items: center; }
 .header-arabic { font-family: 'Amiri', serif; font-size: 3rem; color: var(--gold); line-height: 1; text-shadow: 0 0 40px rgba(232,184,75,0.35); }
 .header-sub { font-size: 0.68rem; font-weight: 600; color: var(--muted); letter-spacing: 0.2em; text-transform: uppercase; margin-top: 5px; }
-.progress-bar-wrap { width: 100%; margin-top: 14px; background: var(--surface); border-radius: 99px; height: 4px; overflow: hidden; }
+.progress-bar-wrap { width: 100%; margin-top: 12px; background: var(--surface); border-radius: 99px; height: 4px; overflow: hidden; }
 .progress-bar { height: 100%; background: linear-gradient(90deg, var(--gold), var(--teal)); border-radius: 99px; transition: width 0.5s ease; width: 0%; }
-.progress-label { font-size: 0.65rem; color: var(--muted); margin-top: 4px; text-align: right; }
+.progress-label { font-size: 0.62rem; color: var(--muted); margin-top: 4px; text-align: right; }
+.daily-bar { display: flex; align-items: center; gap: 8px; margin-top: 8px; width: 100%; }
+.daily-label { font-size: 0.62rem; color: var(--muted); white-space: nowrap; }
+.daily-track { flex: 1; height: 3px; background: var(--surface); border-radius: 99px; overflow: hidden; }
+.daily-fill { height: 100%; background: var(--rose); border-radius: 99px; transition: width 0.4s; }
 
+/* NAV */
 .nav {
   position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
   width: 100%; max-width: 480px;
-  background: rgba(18,15,34,0.96); backdrop-filter: blur(14px);
+  background: rgba(18,15,34,0.97); backdrop-filter: blur(14px);
   border-top: 1px solid var(--border);
   display: flex; z-index: 100;
   padding-bottom: env(safe-area-inset-bottom);
 }
 .nav-btn {
-  flex: 1; padding: 11px 4px; display: flex; flex-direction: column; align-items: center; gap: 3px;
+  flex: 1; padding: 10px 2px; display: flex; flex-direction: column; align-items: center; gap: 3px;
   background: none; border: none; color: var(--muted); cursor: pointer;
-  font-family: 'Sora', sans-serif; font-size: 0.58rem; font-weight: 600;
-  letter-spacing: 0.06em; text-transform: uppercase; transition: color 0.2s;
+  font-family: 'Sora', sans-serif; font-size: 0.56rem; font-weight: 600;
+  letter-spacing: 0.05em; text-transform: uppercase; transition: color 0.2s;
 }
-.nav-btn .icon { font-size: 1.25rem; }
+.nav-btn .icon { font-size: 1.2rem; }
 .nav-btn.active { color: var(--gold); }
 
-.section { display: none; padding: 18px 16px; }
+/* SECTIONS */
+.section { display: none; padding: 16px 16px; }
 .section.active { display: block; animation: fadeUp 0.25s ease; }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 .section-title { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
 
-/* TABLE */
-.range-strip { display: flex; gap: 7px; margin-bottom: 14px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
-.range-strip::-webkit-scrollbar { display: none; }
-.rbtn {
-  flex-shrink: 0; padding: 6px 15px; border-radius: 99px;
+/* STRIP BUTTONS */
+.strip { display: flex; gap: 6px; margin-bottom: 12px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; flex-wrap: wrap; }
+.strip::-webkit-scrollbar { display: none; }
+.sbtn {
+  flex-shrink: 0; padding: 6px 14px; border-radius: 99px;
   border: 1px solid var(--border); background: var(--surface);
-  color: var(--muted); font-size: 0.7rem; font-weight: 600;
+  color: var(--muted); font-size: 0.68rem; font-weight: 600;
   cursor: pointer; transition: all 0.2s; font-family: 'Sora', sans-serif;
 }
-.rbtn.active { background: var(--gold); color: var(--bg); border-color: var(--gold); }
+.sbtn.active { background: var(--gold); color: var(--bg); border-color: var(--gold); }
+.sbtn.teal.active { background: var(--teal); color: var(--bg); border-color: var(--teal); }
 
-.table-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+/* =================== TABLE =================== */
+.table-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
 .num-card {
   background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-  padding: 16px 10px; text-align: center; cursor: pointer;
+  padding: 14px 10px; text-align: center; cursor: pointer;
   transition: transform 0.15s, border-color 0.2s;
 }
 .num-card:active { transform: scale(0.96); }
 .num-card:hover { border-color: rgba(232,184,75,0.4); }
-.n-arabic { font-family: 'Amiri', serif; font-size: 2.4rem; color: var(--gold); line-height: 1.1; }
-.n-latin { font-size: 1.4rem; font-weight: 700; color: var(--text); margin-top: 2px; }
-.n-phonetic { font-size: 0.7rem; color: var(--teal); margin-top: 3px; font-style: italic; }
+.n-arabic { font-family: 'Amiri', serif; font-size: 2.2rem; color: var(--gold); line-height: 1.1; }
+.n-letters { font-family: 'Amiri', serif; font-size: 1rem; color: var(--teal); margin-top: 2px; direction: rtl; }
+.n-latin { font-size: 1.3rem; font-weight: 700; color: var(--text); margin-top: 2px; }
 .n-fr { font-size: 0.65rem; color: var(--muted); margin-top: 1px; }
 
-/* FLASHCARD */
-.fc-mode-strip { display: flex; gap: 6px; margin-bottom: 14px; }
+/* =================== FLASHCARD =================== */
+.fc-mode-strip { display: flex; gap: 5px; margin-bottom: 12px; flex-wrap: wrap; }
 .fc-mode-btn {
-  flex: 1; padding: 8px 4px; border-radius: 10px; border: 1px solid var(--border);
+  flex: 1; min-width: 80px; padding: 7px 4px; border-radius: 10px; border: 1px solid var(--border);
   background: var(--surface); color: var(--muted); font-family: 'Sora', sans-serif;
-  font-size: 0.63rem; font-weight: 600; cursor: pointer; transition: all 0.2s; text-align: center;
+  font-size: 0.6rem; font-weight: 600; cursor: pointer; transition: all 0.2s; text-align: center;
 }
 .fc-mode-btn.active { background: rgba(232,184,75,0.15); color: var(--gold); border-color: rgba(232,184,75,0.35); }
 
-.fc-wrap { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.fc-wrap { display: flex; flex-direction: column; align-items: center; gap: 16px; }
 .fc-counter { display: flex; gap: 4px; align-items: center; }
 .fc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--border); transition: all 0.2s; }
 .fc-dot.done { background: var(--gold); }
@@ -104,158 +107,233 @@ body {
 
 .card-scene { width: 100%; perspective: 1000px; }
 .card-inner {
-  position: relative; width: 100%; height: 230px;
-  transform-style: preserve-3d; transition: transform 0.5s cubic-bezier(.4,0,.2,1);
-  cursor: pointer;
+  position: relative; width: 100%; height: 220px;
+  transform-style: preserve-3d; transition: transform 0.5s cubic-bezier(.4,0,.2,1); cursor: pointer;
 }
 .card-inner.flipped { transform: rotateY(180deg); }
 .card-face {
   position: absolute; inset: 0; border-radius: 22px;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  backface-visibility: hidden; -webkit-backface-visibility: hidden;
-  border: 1px solid var(--border);
+  backface-visibility: hidden; -webkit-backface-visibility: hidden; border: 1px solid var(--border);
 }
 .card-front { background: linear-gradient(135deg, #1e1a38, #231f42); }
 .card-back { background: linear-gradient(135deg, #1a2636, #1e3040); transform: rotateY(180deg); }
-.card-arabic { font-family: 'Amiri', serif; font-size: 5rem; color: var(--gold); text-shadow: 0 0 30px rgba(232,184,75,0.3); }
-.card-number { font-size: 3.5rem; font-weight: 700; color: var(--text); }
-.card-phonetic { font-size: 1rem; color: var(--teal); margin-top: 6px; font-style: italic; }
-.card-fr { font-size: 0.8rem; color: var(--muted); margin-top: 3px; }
-.card-hint { font-size: 0.6rem; color: var(--muted); position: absolute; bottom: 13px; letter-spacing: 0.1em; text-transform: uppercase; }
+.card-arabic { font-family: 'Amiri', serif; font-size: 4.5rem; color: var(--gold); text-shadow: 0 0 30px rgba(232,184,75,0.3); }
+.card-letters { font-family: 'Amiri', serif; font-size: 2rem; color: var(--teal); direction: rtl; }
+.card-number { font-size: 3rem; font-weight: 700; color: var(--text); }
+.card-fr { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+.card-hint { font-size: 0.58rem; color: var(--muted); position: absolute; bottom: 12px; letter-spacing: 0.1em; text-transform: uppercase; }
 
 .fc-controls { display: flex; gap: 10px; width: 100%; }
 .fc-btn {
-  flex: 1; padding: 13px 6px; border-radius: 13px; border: 1px solid var(--border);
+  flex: 1; padding: 12px 4px; border-radius: 12px; border: 1px solid var(--border);
   background: var(--surface); color: var(--text); font-family: 'Sora', sans-serif;
-  font-size: 0.75rem; font-weight: 600; cursor: pointer; transition: all 0.2s;
+  font-size: 0.72rem; font-weight: 600; cursor: pointer; transition: all 0.2s;
 }
 .fc-btn:hover { border-color: var(--gold); color: var(--gold); }
 
-/* QUIZ */
-.quiz-type-strip { display: flex; gap: 6px; margin-bottom: 14px; }
-.qt-btn {
-  flex: 1; padding: 8px 4px; border-radius: 10px; border: 1px solid var(--border);
-  background: var(--surface); color: var(--muted); font-family: 'Sora', sans-serif;
-  font-size: 0.63rem; font-weight: 600; cursor: pointer; transition: all 0.2s; text-align: center;
-}
-.qt-btn.active { background: rgba(78,205,196,0.15); color: var(--teal); border-color: rgba(78,205,196,0.35); }
+/* =================== QUIZ =================== */
+.quiz-config { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+.quiz-config-label { font-size: 0.6rem; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 4px; }
 
-.quiz-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-.quiz-score { font-size: 0.7rem; font-weight: 700; color: var(--muted); }
-.quiz-score span { color: var(--gold); font-size: 1rem; }
-.quiz-streak { font-size: 0.75rem; color: var(--rose); font-weight: 700; }
+.quiz-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.quiz-score { font-size: 0.68rem; font-weight: 700; color: var(--muted); }
+.quiz-score span { color: var(--gold); font-size: 0.95rem; }
+.quiz-streak { font-size: 0.72rem; color: var(--rose); font-weight: 700; }
+.quiz-sr-badge { font-size: 0.6rem; color: var(--teal); background: rgba(78,205,196,0.1); border: 1px solid rgba(78,205,196,0.3); padding: 3px 8px; border-radius: 99px; }
 
 .quiz-question {
-  background: var(--card); border: 1px solid var(--border); border-radius: 22px;
-  padding: 28px 18px; text-align: center; margin-bottom: 12px; min-height: 140px;
+  background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+  padding: 24px 16px; text-align: center; margin-bottom: 10px; min-height: 130px;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
 }
-.q-label { font-size: 0.62rem; color: var(--muted); letter-spacing: 0.14em; text-transform: uppercase; }
-.q-arabic { font-family: 'Amiri', serif; font-size: 4rem; color: var(--gold); line-height: 1; }
-.q-number { font-size: 2.8rem; font-weight: 700; }
-.q-phonetic-display { font-size: 1rem; color: var(--teal); font-style: italic; }
+.q-label { font-size: 0.6rem; color: var(--muted); letter-spacing: 0.14em; text-transform: uppercase; }
+.q-arabic { font-family: 'Amiri', serif; font-size: 3.8rem; color: var(--gold); line-height: 1; }
+.q-arabic-letters { font-family: 'Amiri', serif; font-size: 2.2rem; color: var(--teal); direction: rtl; line-height: 1.2; }
+.q-number { font-size: 2.6rem; font-weight: 700; }
+.q-fr { font-size: 1rem; color: var(--text); font-weight: 600; }
 
-.quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .q-opt {
-  padding: 14px 8px; border-radius: 13px; border: 1px solid var(--border);
+  padding: 13px 6px; border-radius: 12px; border: 1px solid var(--border);
   background: var(--surface); color: var(--text); font-family: 'Sora', sans-serif;
-  font-size: 0.88rem; font-weight: 600; cursor: pointer; text-align: center; transition: all 0.2s;
+  font-size: 0.85rem; font-weight: 600; cursor: pointer; text-align: center; transition: all 0.2s;
 }
 .q-opt:hover:not(.answered) { border-color: rgba(232,184,75,0.4); background: rgba(232,184,75,0.05); }
 .q-opt.correct { background: rgba(78,205,196,0.2); border-color: var(--teal); color: var(--teal); }
 .q-opt.wrong { background: rgba(255,107,157,0.15); border-color: var(--rose); color: var(--rose); }
 .q-opt.answered { pointer-events: none; }
-.q-opt-arabic { font-family: 'Amiri', serif; font-size: 1.6rem; color: var(--gold); display: block; }
-.q-opt-ph { font-size: 0.62rem; color: var(--muted); display: block; margin-top: 1px; }
+.q-opt-arabic { font-family: 'Amiri', serif; font-size: 1.5rem; color: var(--gold); display: block; }
+.q-opt-letters { font-family: 'Amiri', serif; font-size: 1rem; color: var(--teal); display: block; direction: rtl; }
+.q-opt-sub { font-size: 0.6rem; color: var(--muted); display: block; margin-top: 1px; }
 
-.feedback-msg { text-align: center; font-size: 0.82rem; font-weight: 600; padding: 8px 4px; min-height: 28px; }
+/* Keyboard input mode */
+.quiz-input-wrap { display: flex; flex-direction: column; gap: 8px; }
+.quiz-input-field {
+  width: 100%; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); font-family: 'Amiri', serif;
+  font-size: 1.8rem; text-align: center; direction: rtl; outline: none;
+  transition: border-color 0.2s;
+}
+.quiz-input-field:focus { border-color: var(--gold); }
+.quiz-input-field.correct { border-color: var(--teal); background: rgba(78,205,196,0.1); color: var(--teal); }
+.quiz-input-field.wrong { border-color: var(--rose); background: rgba(255,107,157,0.08); color: var(--rose); }
+
+/* Arabic virtual keyboard */
+.ar-keyboard {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; padding: 10px 8px; display: none;
+}
+.ar-keyboard.show { display: block; }
+.ar-kb-toggle {
+  font-size: 0.65rem; color: var(--muted); text-align: center; cursor: pointer;
+  padding: 4px; margin-bottom: 6px; border-bottom: 1px solid var(--border); padding-bottom: 6px;
+}
+.ar-kb-toggle span { color: var(--gold); }
+.ar-kb-rows { display: flex; flex-direction: column; gap: 5px; }
+.ar-kb-row { display: flex; gap: 4px; justify-content: center; flex-wrap: wrap; }
+.ar-key {
+  min-width: 32px; height: 38px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--card); color: var(--text); font-family: 'Amiri', serif;
+  font-size: 1.2rem; cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s; padding: 0 4px;
+}
+.ar-key:active { background: var(--gold); color: var(--bg); transform: scale(0.92); }
+.ar-key.wide { min-width: 56px; font-family: 'Sora', sans-serif; font-size: 0.65rem; color: var(--muted); }
+.ar-key.space { min-width: 100px; }
+
+.feedback-msg { text-align: center; font-size: 0.8rem; font-weight: 600; padding: 6px 4px; min-height: 26px; }
 .feedback-msg.ok { color: var(--teal); }
 .feedback-msg.nope { color: var(--rose); }
 
+.quiz-submit {
+  width: 100%; padding: 13px; border-radius: 12px; background: var(--gold);
+  color: var(--bg); font-family: 'Sora', sans-serif; font-size: 0.8rem; font-weight: 700;
+  cursor: pointer; border: none; display: none; margin-top: 6px;
+}
 .quiz-next {
-  width: 100%; margin-top: 12px; padding: 14px; border-radius: 13px;
+  width: 100%; margin-top: 8px; padding: 13px; border-radius: 12px;
   background: var(--gold); color: var(--bg); font-family: 'Sora', sans-serif;
-  font-size: 0.82rem; font-weight: 700; cursor: pointer; border: none;
-  display: none; letter-spacing: 0.04em;
+  font-size: 0.8rem; font-weight: 700; cursor: pointer; border: none; display: none;
 }
 
-/* DESSIN */
-.draw-target {
-  background: var(--card); border: 1px solid var(--border); border-radius: 20px;
-  padding: 22px; text-align: center; margin-bottom: 12px;
+/* Daily limit banner */
+.daily-done {
+  background: rgba(255,107,157,0.1); border: 1px solid rgba(255,107,157,0.3);
+  border-radius: 14px; padding: 20px; text-align: center; display: none;
 }
-.draw-target-arabic { font-family: 'Amiri', serif; font-size: 4rem; color: var(--gold); }
-.draw-target-num { font-size: 1.8rem; font-weight: 700; color: var(--text); margin-top: 4px; }
-.draw-target-ph { font-size: 0.78rem; color: var(--teal); margin-top: 3px; font-style: italic; }
+.daily-done h3 { color: var(--rose); font-size: 1rem; margin-bottom: 6px; }
+.daily-done p { color: var(--muted); font-size: 0.78rem; line-height: 1.5; }
+
+/* =================== DESSIN =================== */
+.draw-target {
+  background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+  padding: 18px; text-align: center; margin-bottom: 10px;
+}
+.draw-target-arabic { font-family: 'Amiri', serif; font-size: 3.5rem; color: var(--gold); }
+.draw-target-letters { font-family: 'Amiri', serif; font-size: 1.4rem; color: var(--teal); direction: rtl; margin-top: 3px; }
+.draw-target-num { font-size: 1.6rem; font-weight: 700; color: var(--text); margin-top: 3px; }
 .draw-target-fr { font-size: 0.68rem; color: var(--muted); margin-top: 1px; }
-.draw-label { font-size: 0.62rem; color: var(--muted); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 8px; }
+.draw-label { font-size: 0.6rem; color: var(--muted); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 7px; }
 
 .canvas-wrap {
   position: relative; border-radius: 14px; overflow: hidden;
-  border: 2px solid var(--border); margin-bottom: 12px;
+  border: 2px solid var(--border); margin-bottom: 10px;
   background: #0d0b1a; touch-action: none;
 }
-#drawCanvas { display: block; width: 100%; height: 240px; cursor: crosshair; touch-action: none; }
+#drawCanvas { display: block; width: 100%; height: 230px; cursor: crosshair; touch-action: none; }
 .canvas-guide {
   position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
   pointer-events: none; transition: opacity 0.3s;
 }
-.canvas-guide span {
-  font-family: 'Amiri', serif; font-size: 8rem; color: rgba(232,184,75,0.08); user-select: none;
-}
+.canvas-guide span { font-family: 'Amiri', serif; font-size: 7rem; color: rgba(232,184,75,0.08); user-select: none; }
 
-.tool-row { display: flex; gap: 8px; margin-bottom: 10px; align-items: center; flex-wrap: wrap; }
-.tool-label { font-size: 0.62rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; flex-shrink: 0; min-width: 60px; }
+.tool-row { display: flex; gap: 7px; margin-bottom: 8px; align-items: center; flex-wrap: wrap; }
+.tool-label { font-size: 0.6rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; min-width: 58px; }
 .stroke-opt {
-  width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--border);
-  background: var(--surface); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: border-color 0.2s;
+  width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--border);
+  background: var(--surface); cursor: pointer; display: flex; align-items: center; justify-content: center;
 }
 .stroke-opt.active { border-color: var(--gold); }
 .stroke-opt span { background: var(--text); border-radius: 50%; display: block; }
-.color-dot {
-  width: 24px; height: 24px; border-radius: 50%; cursor: pointer;
-  border: 2px solid transparent; transition: border-color 0.2s; flex-shrink: 0;
-}
+.color-dot { width: 22px; height: 22px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; }
 .color-dot.active { border-color: white; }
 
-.draw-controls { display: flex; gap: 9px; margin-bottom: 10px; }
+.draw-controls { display: flex; gap: 8px; }
 .draw-btn {
-  flex: 1; padding: 12px; border-radius: 12px; border: 1px solid var(--border);
+  flex: 1; padding: 11px; border-radius: 11px; border: 1px solid var(--border);
   background: var(--surface); color: var(--muted); font-family: 'Sora', sans-serif;
-  font-size: 0.72rem; font-weight: 600; cursor: pointer; transition: all 0.2s;
+  font-size: 0.7rem; font-weight: 600; cursor: pointer; transition: all 0.2s;
 }
 .draw-btn:hover { border-color: var(--muted); color: var(--text); }
 .draw-btn.accent { background: var(--gold); color: var(--bg); border-color: var(--gold); }
 
+/* =================== SETTINGS =================== */
+.settings-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+  padding: 16px; margin-bottom: 10px;
+}
+.settings-card h3 { font-size: 0.72rem; font-weight: 700; color: var(--text); margin-bottom: 12px; letter-spacing: 0.06em; }
+.setting-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.setting-row:last-child { border-bottom: none; }
+.setting-label { font-size: 0.78rem; color: var(--text); }
+.setting-sub { font-size: 0.65rem; color: var(--muted); margin-top: 2px; }
+.setting-val { font-size: 0.8rem; font-weight: 700; color: var(--gold); min-width: 30px; text-align: center; }
+.setting-stepper { display: flex; align-items: center; gap: 8px; }
+.step-btn {
+  width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); font-size: 1rem; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; transition: all 0.2s;
+}
+.step-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+.stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 10px; }
+.stat-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+  padding: 14px; text-align: center;
+}
+.stat-num { font-size: 1.8rem; font-weight: 700; color: var(--gold); }
+.stat-label { font-size: 0.62rem; color: var(--muted); margin-top: 2px; }
+
+.danger-btn {
+  width: 100%; padding: 12px; border-radius: 12px; border: 1px solid rgba(255,107,157,0.3);
+  background: rgba(255,107,157,0.08); color: var(--rose); font-family: 'Sora', sans-serif;
+  font-size: 0.75rem; font-weight: 600; cursor: pointer; margin-top: 8px;
+}
+
+/* SR indicator dots on table cards */
+.sr-dot {
+  width: 6px; height: 6px; border-radius: 50%; position: absolute; top: 8px; right: 8px;
+}
+.sr-dot.new { background: var(--muted); }
+.sr-dot.learning { background: var(--gold); }
+.sr-dot.known { background: var(--teal); }
+
 /* RESULT OVERLAY */
 .result-overlay {
   display: none; position: fixed; inset: 0; z-index: 200;
-  background: rgba(10,8,18,0.92); backdrop-filter: blur(10px);
-  flex-direction: column; align-items: center; justify-content: center; gap: 14px;
-  text-align: center; padding: 30px;
+  background: rgba(10,8,18,0.93); backdrop-filter: blur(10px);
+  flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  text-align: center; padding: 28px;
 }
 .result-overlay.show { display: flex; animation: fadeUp 0.3s ease; }
-.result-emoji { font-size: 3.5rem; }
+.result-emoji { font-size: 3rem; }
 .result-title { font-family: 'Amiri', serif; font-size: 1.8rem; color: var(--gold); }
-.result-score { font-size: 1.3rem; font-weight: 700; color: var(--text); }
-.result-sub { font-size: 0.8rem; color: var(--muted); }
-.result-close {
-  margin-top: 6px; padding: 13px 38px; border-radius: 13px;
-  background: var(--gold); color: var(--bg); font-family: 'Sora', sans-serif;
-  font-size: 0.82rem; font-weight: 700; cursor: pointer; border: none;
-}
+.result-score { font-size: 1.2rem; font-weight: 700; color: var(--text); }
+.result-sub { font-size: 0.78rem; color: var(--muted); line-height: 1.5; }
+.result-close { margin-top: 6px; padding: 12px 36px; border-radius: 12px; background: var(--gold); color: var(--bg); font-family: 'Sora', sans-serif; font-size: 0.8rem; font-weight: 700; cursor: pointer; border: none; }
 
 /* TOOLTIP */
 .tooltip-popup {
-  position: fixed; bottom: 96px; left: 50%; transform: translateX(-50%);
+  position: fixed; bottom: 94px; left: 50%; transform: translateX(-50%);
   background: var(--card); border: 1px solid var(--gold);
-  border-radius: 14px; padding: 11px 20px; text-align: center;
-  z-index: 150; display: none; min-width: 150px;
+  border-radius: 14px; padding: 10px 18px; text-align: center;
+  z-index: 150; display: none; min-width: 140px;
 }
 .tooltip-popup.show { display: block; animation: fadeUp 0.2s ease; }
 .tp-arabic { font-family: 'Amiri', serif; font-size: 2rem; color: var(--gold); }
-.tp-num { font-weight: 700; font-size: 1.1rem; }
-.tp-ph { color: var(--teal); font-style: italic; font-size: 0.78rem; }
+.tp-letters { font-family: 'Amiri', serif; font-size: 1.1rem; color: var(--teal); direction: rtl; }
+.tp-num { font-weight: 700; font-size: 1rem; }
 </style>
 </head>
 <body>
@@ -267,17 +345,22 @@ body {
     <div class="header-arabic">أرقام</div>
     <div class="header-sub">Apprendre les chiffres arabes</div>
     <div class="progress-bar-wrap"><div class="progress-bar" id="globalProgress"></div></div>
-    <div class="progress-label" id="progressLabel">0 / 35 découverts</div>
+    <div class="progress-label" id="progressLabel">0 / 32 maîtrisés</div>
+    <div class="daily-bar">
+      <span class="daily-label">Aujourd'hui</span>
+      <div class="daily-track"><div class="daily-fill" id="dailyFill"></div></div>
+      <span class="daily-label" id="dailyCount">0 / 30</span>
+    </div>
   </div>
 
   <!-- TABLE -->
   <div class="section active" id="sec-table">
-    <div class="section-title">Référence complète</div>
-    <div class="range-strip">
-      <button class="rbtn active" onclick="setRange(0,9,this)">0–9</button>
-      <button class="rbtn" onclick="setRange(10,19,this)">10–19</button>
-      <button class="rbtn" onclick="setRange(20,99,this)">20–99</button>
-      <button class="rbtn" onclick="setRange(0,100,this)">Tout</button>
+    <div class="section-title">Référence</div>
+    <div class="strip" id="tableRangeStrip">
+      <button class="sbtn active" onclick="setTableRange(0,9,this)">0–9</button>
+      <button class="sbtn" onclick="setTableRange(10,19,this)">10–19</button>
+      <button class="sbtn" onclick="setTableRange(20,99,this)">20–99</button>
+      <button class="sbtn" onclick="setTableRange(0,99,this)">Tout</button>
     </div>
     <div class="table-grid" id="tableGrid"></div>
   </div>
@@ -286,9 +369,10 @@ body {
   <div class="section" id="sec-flash">
     <div class="section-title">Flashcards</div>
     <div class="fc-mode-strip">
-      <button class="fc-mode-btn active" onclick="setFcMode('chiffre',this)">🔢 → 🌙</button>
-      <button class="fc-mode-btn" onclick="setFcMode('arabe',this)">🌙 → 🔢</button>
-      <button class="fc-mode-btn" onclick="setFcMode('phonetic',this)">🎵 → 🌙</button>
+      <button class="fc-mode-btn active" onclick="setFcMode('num2arabic',this)">🔢→٢</button>
+      <button class="fc-mode-btn" onclick="setFcMode('arabic2num',this)">٢→🔢</button>
+      <button class="fc-mode-btn" onclick="setFcMode('num2letters',this)">🔢→كتابة</button>
+      <button class="fc-mode-btn" onclick="setFcMode('letters2arabic',this)">كتابة→٢</button>
     </div>
     <div class="fc-wrap">
       <div class="fc-counter" id="fcDots"></div>
@@ -315,19 +399,41 @@ body {
   <!-- QUIZ -->
   <div class="section" id="sec-quiz">
     <div class="section-title">Quiz</div>
-    <div class="quiz-type-strip">
-      <button class="qt-btn active" onclick="setQType('num2arabic',this)">N° → Arabe</button>
-      <button class="qt-btn" onclick="setQType('arabic2num',this)">Arabe → N°</button>
-      <button class="qt-btn" onclick="setQType('phonetic2arabic',this)">Son → Arabe</button>
+    <div class="quiz-config">
+      <div>
+        <div class="quiz-config-label">Plage de nombres</div>
+        <div class="strip">
+          <button class="sbtn active" id="qr1" onclick="setQRange(1,9,this)">1–9</button>
+          <button class="sbtn" id="qr2" onclick="setQRange(10,20,this)">10–20</button>
+          <button class="sbtn" id="qr3" onclick="setQRange(20,99,this)">20–99</button>
+          <button class="sbtn" id="qr4" onclick="setQRange(1,99,this)">1–99</button>
+        </div>
+      </div>
+      <div>
+        <div class="quiz-config-label">Type de question</div>
+        <div class="strip">
+          <button class="sbtn teal active" id="qt1" onclick="setQType('arabic2num',this)">٢→🔢</button>
+          <button class="sbtn teal" id="qt2" onclick="setQType('letters2arabic',this)">كلمة→٢</button>
+          <button class="sbtn teal" id="qt3" onclick="setQType('fr2arabic',this)">fr→٢</button>
+          <button class="sbtn teal" id="qt4" onclick="setQType('fr2letters',this)">fr→كتابة</button>
+        </div>
+      </div>
     </div>
-    <div class="quiz-header">
-      <div class="quiz-score">Score : <span id="qScore">0</span> / <span id="qTotal">0</span></div>
-      <div class="quiz-streak" id="qStreak"></div>
+    <div id="dailyDoneMsg" class="daily-done">
+      <h3>🌙 Quota atteint !</h3>
+      <p>Tu as fait tes <strong id="dailyLimitDisplay">30</strong> questions du jour.<br>Reviens demain ou change la limite dans les paramètres.</p>
     </div>
-    <div class="quiz-question" id="quizQuestion"></div>
-    <div class="feedback-msg" id="feedbackMsg"></div>
-    <div class="quiz-options" id="quizOptions"></div>
-    <button class="quiz-next" id="quizNext" onclick="nextQuestion()">Question suivante →</button>
+    <div id="quizActive">
+      <div class="quiz-header">
+        <div class="quiz-score">Score : <span id="qScore">0</span> / <span id="qTotal">0</span></div>
+        <div class="quiz-streak" id="qStreak"></div>
+        <div class="quiz-sr-badge" id="srBadge"></div>
+      </div>
+      <div class="quiz-question" id="quizQuestion"></div>
+      <div class="feedback-msg" id="feedbackMsg"></div>
+      <div id="quizOptionsWrap"></div>
+      <button class="quiz-next" id="quizNext" onclick="nextQuestion()">Question suivante →</button>
+    </div>
   </div>
 
   <!-- DESSIN -->
@@ -360,88 +466,203 @@ body {
       <button class="draw-btn accent" onclick="nextDrawTarget()">Suivant →</button>
     </div>
   </div>
+
+  <!-- SETTINGS -->
+  <div class="section" id="sec-settings">
+    <div class="section-title">Paramètres & Statistiques</div>
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-num" id="statTotal">0</div><div class="stat-label">Questions totales</div></div>
+      <div class="stat-card"><div class="stat-num" id="statCorrect">0</div><div class="stat-label">Bonnes réponses</div></div>
+      <div class="stat-card"><div class="stat-num" id="statStreak">0</div><div class="stat-label">Meilleure série</div></div>
+      <div class="stat-card"><div class="stat-num" id="statMastered">0</div><div class="stat-label">Nombres maîtrisés</div></div>
+    </div>
+
+    <div class="settings-card">
+      <h3>⚙️ Paramètres</h3>
+      <div class="setting-row">
+        <div>
+          <div class="setting-label">Questions / jour</div>
+          <div class="setting-sub">Limite quotidienne de quiz</div>
+        </div>
+        <div class="setting-stepper">
+          <button class="step-btn" onclick="changeDailyLimit(-5)">−</button>
+          <span class="setting-val" id="dailyLimitVal">30</span>
+          <button class="step-btn" onclick="changeDailyLimit(5)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="settings-card">
+      <h3>🧠 Répétition espacée</h3>
+      <div class="setting-row">
+        <div>
+          <div class="setting-label">Progression</div>
+          <div class="setting-sub">Nombres selon leur niveau</div>
+        </div>
+      </div>
+      <div id="srProgress" style="margin-top:8px"></div>
+    </div>
+
+    <button class="danger-btn" onclick="confirmReset()">🗑 Réinitialiser toute la progression</button>
+  </div>
 </div>
 
 <!-- NAV -->
 <nav class="nav">
   <button class="nav-btn active" onclick="showSection('table',this)"><span class="icon">📖</span>Référence</button>
-  <button class="nav-btn" onclick="showSection('flash',this)"><span class="icon">🃏</span>Flashcards</button>
+  <button class="nav-btn" onclick="showSection('flash',this)"><span class="icon">🃏</span>Cartes</button>
   <button class="nav-btn" onclick="showSection('quiz',this)"><span class="icon">🎯</span>Quiz</button>
   <button class="nav-btn" onclick="showSection('draw',this)"><span class="icon">✍️</span>Écriture</button>
+  <button class="nav-btn" onclick="showSection('settings',this)"><span class="icon">⚙️</span>Stats</button>
 </nav>
 
 <!-- TOOLTIP -->
 <div class="tooltip-popup" id="tooltip">
   <div class="tp-arabic" id="tipArabic"></div>
+  <div class="tp-letters" id="tipLetters"></div>
   <div class="tp-num" id="tipNum"></div>
-  <div class="tp-ph" id="tipPh"></div>
 </div>
 
 <!-- RESULT -->
 <div class="result-overlay" id="resultOverlay">
   <div class="result-emoji" id="resultEmoji"></div>
-  <div class="result-title">Résultat du Quiz</div>
+  <div class="result-title">Résultat</div>
   <div class="result-score" id="resultScore"></div>
   <div class="result-sub" id="resultSub"></div>
-  <button class="result-close" onclick="closeResult()">Recommencer</button>
+  <button class="result-close" onclick="closeResult()">Continuer</button>
 </div>
 
 <script>
-// ===================== DATA =====================
+// =====================================================================
+// DATA — Arabic numbers without diacritics
+// =====================================================================
 const NUMBERS = [
-  { n:0,   ar:'٠',   ph:'sifr',                fr:'zéro' },
-  { n:1,   ar:'١',   ph:'wāhid',               fr:'un' },
-  { n:2,   ar:'٢',   ph:'ithnān',              fr:'deux' },
-  { n:3,   ar:'٣',   ph:'thalātha',            fr:'trois' },
-  { n:4,   ar:'٤',   ph:'arbaʿa',              fr:'quatre' },
-  { n:5,   ar:'٥',   ph:'khamsa',              fr:'cinq' },
-  { n:6,   ar:'٦',   ph:'sitta',               fr:'six' },
-  { n:7,   ar:'٧',   ph:'sabʿa',               fr:'sept' },
-  { n:8,   ar:'٨',   ph:'thamāniya',           fr:'huit' },
-  { n:9,   ar:'٩',   ph:'tisʿa',               fr:'neuf' },
-  { n:10,  ar:'١٠',  ph:'ʿashara',             fr:'dix' },
-  { n:11,  ar:'١١',  ph:'ihdā ʿashar',         fr:'onze' },
-  { n:12,  ar:'١٢',  ph:'ithnā ʿashar',        fr:'douze' },
-  { n:13,  ar:'١٣',  ph:'thalātha ʿashar',     fr:'treize' },
-  { n:14,  ar:'١٤',  ph:'arbaʿa ʿashar',       fr:'quatorze' },
-  { n:15,  ar:'١٥',  ph:'khamsa ʿashar',       fr:'quinze' },
-  { n:16,  ar:'١٦',  ph:'sitta ʿashar',        fr:'seize' },
-  { n:17,  ar:'١٧',  ph:'sabʿa ʿashar',        fr:'dix-sept' },
-  { n:18,  ar:'١٨',  ph:'thamāniya ʿashar',    fr:'dix-huit' },
-  { n:19,  ar:'١٩',  ph:'tisʿa ʿashar',        fr:'dix-neuf' },
-  { n:20,  ar:'٢٠',  ph:'ʿishrūn',             fr:'vingt' },
-  { n:21,  ar:'٢١',  ph:'wāhid wa ʿishrūn',    fr:'vingt et un' },
-  { n:22,  ar:'٢٢',  ph:'ithnān wa ʿishrūn',   fr:'vingt-deux' },
-  { n:25,  ar:'٢٥',  ph:'khamsa wa ʿishrūn',   fr:'vingt-cinq' },
-  { n:30,  ar:'٣٠',  ph:'thalāthūn',           fr:'trente' },
-  { n:40,  ar:'٤٠',  ph:'arbaʿūn',             fr:'quarante' },
-  { n:50,  ar:'٥٠',  ph:'khamsūn',             fr:'cinquante' },
-  { n:60,  ar:'٦٠',  ph:'sittūn',              fr:'soixante' },
-  { n:70,  ar:'٧٠',  ph:'sabʿūn',              fr:'soixante-dix' },
-  { n:80,  ar:'٨٠',  ph:'thamānūn',            fr:'quatre-vingts' },
-  { n:90,  ar:'٩٠',  ph:'tisʿūn',              fr:'quatre-vingt-dix' },
-  { n:100, ar:'١٠٠', ph:'miʾa',                fr:'cent' },
+  { n:1,  ar:'١',   wr:'واحد' },
+  { n:2,  ar:'٢',   wr:'اثنان' },
+  { n:3,  ar:'٣',   wr:'ثلاثة' },
+  { n:4,  ar:'٤',   wr:'أربعة' },
+  { n:5,  ar:'٥',   wr:'خمسة' },
+  { n:6,  ar:'٦',   wr:'ستة' },
+  { n:7,  ar:'٧',   wr:'سبعة' },
+  { n:8,  ar:'٨',   wr:'ثمانية' },
+  { n:9,  ar:'٩',   wr:'تسعة' },
+  { n:10, ar:'١٠',  wr:'عشرة' },
+  { n:11, ar:'١١',  wr:'أحد عشر' },
+  { n:12, ar:'١٢',  wr:'اثنا عشر' },
+  { n:13, ar:'١٣',  wr:'ثلاثة عشر' },
+  { n:14, ar:'١٤',  wr:'أربعة عشر' },
+  { n:15, ar:'١٥',  wr:'خمسة عشر' },
+  { n:16, ar:'١٦',  wr:'ستة عشر' },
+  { n:17, ar:'١٧',  wr:'سبعة عشر' },
+  { n:18, ar:'١٨',  wr:'ثمانية عشر' },
+  { n:19, ar:'١٩',  wr:'تسعة عشر' },
+  { n:20, ar:'٢٠',  wr:'عشرون' },
+  { n:21, ar:'٢١',  wr:'واحد وعشرون' },
+  { n:22, ar:'٢٢',  wr:'اثنان وعشرون' },
+  { n:23, ar:'٢٣',  wr:'ثلاثة وعشرون' },
+  { n:24, ar:'٢٤',  wr:'أربعة وعشرون' },
+  { n:25, ar:'٢٥',  wr:'خمسة وعشرون' },
+  { n:30, ar:'٣٠',  wr:'ثلاثون' },
+  { n:40, ar:'٤٠',  wr:'أربعون' },
+  { n:50, ar:'٥٠',  wr:'خمسون' },
+  { n:60, ar:'٦٠',  wr:'ستون' },
+  { n:70, ar:'٧٠',  wr:'سبعون' },
+  { n:80, ar:'٨٠',  wr:'ثمانون' },
+  { n:90, ar:'٩٠',  wr:'تسعون' },
+  { n:99, ar:'٩٩',  wr:'تسعة وتسعون' },
 ];
 
-// ===================== STATE =====================
-let tableRange = [0, 9];
-let learned = new Set();
-let fcMode = 'chiffre';
-let fcDeck = [];
-let fcIndex = 0;
-let fcFlipped = false;
-let qType = 'num2arabic';
-let qScore = 0, qTotal = 0, qStreak = 0;
-let qAnswered = false;
-let drawOrderList = [];
-let drawPos = 0;
-let strokeSize = 6;
-let strokeColor = '#e8b84b';
-let isDrawing = false;
-let lastX = 0, lastY = 0;
-let showGuide = true;
+const FR = {
+  1:'un',2:'deux',3:'trois',4:'quatre',5:'cinq',6:'six',7:'sept',8:'huit',9:'neuf',
+  10:'dix',11:'onze',12:'douze',13:'treize',14:'quatorze',15:'quinze',16:'seize',
+  17:'dix-sept',18:'dix-huit',19:'dix-neuf',20:'vingt',21:'vingt et un',
+  22:'vingt-deux',23:'vingt-trois',24:'vingt-quatre',25:'vingt-cinq',
+  30:'trente',40:'quarante',50:'cinquante',60:'soixante',70:'soixante-dix',
+  80:'quatre-vingts',90:'quatre-vingt-dix',99:'quatre-vingt-dix-neuf'
+};
 
-// ===================== NAV =====================
+// =====================================================================
+// SPACED REPETITION (SM-2 simplified)
+// level: 0=new, 1=seen, 2=learning, 3=known, 4=mastered
+// nextReview: timestamp
+// =====================================================================
+function defaultSR(n) {
+  return { n, level: 0, correct: 0, wrong: 0, nextReview: Date.now() };
+}
+
+// =====================================================================
+// STATE (loaded from localStorage)
+// =====================================================================
+let settings = { dailyLimit: 30 };
+let srData = {}; // keyed by number
+let stats = { totalQ: 0, totalCorrect: 0, bestStreak: 0 };
+let dailyRecord = { date: '', count: 0 };
+
+function loadState() {
+  try {
+    const s = localStorage.getItem('arabe_settings');
+    if (s) settings = {...settings, ...JSON.parse(s)};
+    const sr = localStorage.getItem('arabe_sr');
+    if (sr) srData = JSON.parse(sr);
+    const st = localStorage.getItem('arabe_stats');
+    if (st) stats = {...stats, ...JSON.parse(st)};
+    const dr = localStorage.getItem('arabe_daily');
+    if (dr) dailyRecord = JSON.parse(dr);
+  } catch(e) {}
+  // Ensure all numbers have SR entry
+  NUMBERS.forEach(d => { if (!srData[d.n]) srData[d.n] = defaultSR(d.n); });
+}
+function saveState() {
+  localStorage.setItem('arabe_settings', JSON.stringify(settings));
+  localStorage.setItem('arabe_sr', JSON.stringify(srData));
+  localStorage.setItem('arabe_stats', JSON.stringify(stats));
+  localStorage.setItem('arabe_daily', JSON.stringify(dailyRecord));
+}
+function getTodayStr() { return new Date().toISOString().split('T')[0]; }
+function getDailyCount() {
+  if (dailyRecord.date !== getTodayStr()) return 0;
+  return dailyRecord.count;
+}
+function incrementDaily() {
+  if (dailyRecord.date !== getTodayStr()) dailyRecord = { date: getTodayStr(), count: 0 };
+  dailyRecord.count++;
+  saveState();
+  updateDailyBar();
+}
+function updateDailyBar() {
+  const c = getDailyCount();
+  const pct = Math.min(100, Math.round((c / settings.dailyLimit) * 100));
+  document.getElementById('dailyFill').style.width = pct + '%';
+  document.getElementById('dailyCount').textContent = c + ' / ' + settings.dailyLimit;
+}
+
+// SR update after answer
+function updateSR(n, wasCorrect) {
+  const sr = srData[n];
+  if (wasCorrect) {
+    sr.correct++;
+    sr.level = Math.min(4, sr.level + 1);
+  } else {
+    sr.wrong++;
+    sr.level = Math.max(0, sr.level - 1);
+  }
+  // Next review delay: level 0=now,1=5min,2=1h,3=1day,4=3days
+  const delays = [0, 5*60000, 60*60000, 24*60*60000, 3*24*60*60000];
+  sr.nextReview = Date.now() + (delays[sr.level] || 0);
+  saveState();
+}
+
+// Pick next question using SR (prioritize due + wrong)
+function pickQuestion(pool) {
+  const now = Date.now();
+  const due = pool.filter(d => srData[d.n] && srData[d.n].nextReview <= now);
+  if (due.length > 0) return due[Math.floor(Math.random()*due.length)];
+  return pool[Math.floor(Math.random()*pool.length)];
+}
+
+// =====================================================================
+// GLOBAL NAV
+// =====================================================================
 function showSection(name, btn) {
   document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
@@ -450,48 +671,63 @@ function showSection(name, btn) {
   if (name === 'flash') initFlash();
   if (name === 'quiz') initQuiz();
   if (name === 'draw') initDraw();
+  if (name === 'settings') renderSettings();
 }
 
-// ===================== PROGRESS =====================
-function markLearned(n) { learned.add(n); updateProgress(); }
+// =====================================================================
+// PROGRESS
+// =====================================================================
 function updateProgress() {
-  const pct = Math.round((learned.size / NUMBERS.length) * 100);
+  const mastered = NUMBERS.filter(d => srData[d.n] && srData[d.n].level >= 3).length;
+  const pct = Math.round((mastered / NUMBERS.length) * 100);
   document.getElementById('globalProgress').style.width = pct + '%';
-  document.getElementById('progressLabel').textContent = learned.size + ' / ' + NUMBERS.length + ' découverts';
+  document.getElementById('progressLabel').textContent = mastered + ' / ' + NUMBERS.length + ' maîtrisés';
 }
 
-// ===================== TABLE =====================
-function setRange(from, to, btn) {
+// =====================================================================
+// TABLE
+// =====================================================================
+let tableRange = [0, 9];
+function setTableRange(from, to, btn) {
   tableRange = [from, to];
-  document.querySelectorAll('.rbtn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('#tableRangeStrip .sbtn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
   renderTable();
 }
 function renderTable() {
   const items = NUMBERS.filter(x => x.n >= tableRange[0] && x.n <= tableRange[1]);
-  document.getElementById('tableGrid').innerHTML = items.map(d => `
-    <div class="num-card" onclick="showTip(${d.n})">
+  document.getElementById('tableGrid').innerHTML = items.map(d => {
+    const sr = srData[d.n] || defaultSR(d.n);
+    const dotCls = sr.level >= 3 ? 'known' : sr.level >= 1 ? 'learning' : 'new';
+    return `<div class="num-card" style="position:relative" onclick="showTip(${d.n})">
+      <div class="sr-dot ${dotCls}"></div>
       <div class="n-arabic">${d.ar}</div>
+      <div class="n-letters">${d.wr}</div>
       <div class="n-latin">${d.n}</div>
-      <div class="n-phonetic">${d.ph}</div>
-      <div class="n-fr">${d.fr}</div>
-    </div>
-  `).join('');
+      <div class="n-fr">${FR[d.n]||''}</div>
+    </div>`;
+  }).join('');
 }
 let tipTimer;
 function showTip(n) {
   const d = NUMBERS.find(x => x.n === n); if (!d) return;
   document.getElementById('tipArabic').textContent = d.ar;
-  document.getElementById('tipNum').textContent = d.n + '  •  ' + d.fr;
-  document.getElementById('tipPh').textContent = d.ph;
+  document.getElementById('tipLetters').textContent = d.wr;
+  document.getElementById('tipNum').textContent = d.n + '  •  ' + (FR[d.n]||'');
   const tip = document.getElementById('tooltip');
   tip.classList.add('show');
   clearTimeout(tipTimer);
-  tipTimer = setTimeout(() => tip.classList.remove('show'), 2200);
-  markLearned(n);
+  tipTimer = setTimeout(() => tip.classList.remove('show'), 2500);
 }
 
-// ===================== FLASHCARD =====================
+// =====================================================================
+// FLASHCARD
+// =====================================================================
+let fcMode = 'num2arabic';
+let fcDeck = [];
+let fcIndex = 0;
+let fcFlipped = false;
+
 function setFcMode(mode, btn) {
   fcMode = mode;
   document.querySelectorAll('.fc-mode-btn').forEach(b => b.classList.remove('active'));
@@ -520,19 +756,22 @@ function renderFlashCard() {
   document.getElementById('cardInner').classList.remove('flipped');
   fcFlipped = false;
   let front='', back='';
-  if (fcMode==='chiffre') {
-    front = `<div class="card-number">${d.n}</div><div class="card-fr">${d.fr}</div>`;
-    back  = `<div class="card-arabic">${d.ar}</div><div class="card-phonetic">${d.ph}</div>`;
-  } else if (fcMode==='arabe') {
+  if (fcMode==='num2arabic') {
+    front = `<div class="card-number">${d.n}</div><div class="card-fr">${FR[d.n]||''}</div>`;
+    back  = `<div class="card-arabic">${d.ar}</div>`;
+  } else if (fcMode==='arabic2num') {
     front = `<div class="card-arabic">${d.ar}</div>`;
-    back  = `<div class="card-number">${d.n}</div><div class="card-fr">${d.fr}</div><div class="card-phonetic">${d.ph}</div>`;
+    back  = `<div class="card-number">${d.n}</div><div class="card-fr">${FR[d.n]||''}</div>`;
+  } else if (fcMode==='num2letters') {
+    front = `<div class="card-number">${d.n}</div><div class="card-fr">${FR[d.n]||''}</div>`;
+    back  = `<div class="card-letters">${d.wr}</div>`;
   } else {
-    front = `<div class="card-phonetic" style="font-size:1.3rem;font-style:normal;color:var(--teal)">${d.ph}</div><div class="card-fr">${d.fr}</div>`;
+    front = `<div class="card-letters">${d.wr}</div>`;
     back  = `<div class="card-arabic">${d.ar}</div><div class="card-number">${d.n}</div>`;
   }
   document.getElementById('cardFrontContent').innerHTML = front;
   document.getElementById('cardBackContent').innerHTML = back;
-  markLearned(d.n); renderFcDots();
+  renderFcDots();
 }
 function flipCard() {
   const ci = document.getElementById('cardInner');
@@ -544,191 +783,398 @@ function fcNav(dir) {
   fcFlipped = false; renderFlashCard();
 }
 
-// ===================== QUIZ =====================
+// =====================================================================
+// QUIZ
+// =====================================================================
+let qRange = [1, 9];
+let qType = 'arabic2num';
+let qScore = 0, qTotal = 0, qStreak = 0, qBestStreak = 0;
+let qAnswered = false;
+let currentQ = null;
+let useNativeKb = true; // for fr2letters mode toggle
+
+function setQRange(from, to, btn) {
+  qRange = [from, to];
+  document.querySelectorAll('.quiz-config .strip .sbtn:not(.teal)').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  checkDailyAndStart();
+}
 function setQType(type, btn) {
   qType = type;
-  document.querySelectorAll('.qt-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.quiz-config .strip .sbtn.teal').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
-  initQuiz();
+  checkDailyAndStart();
 }
 function initQuiz() {
-  qScore=0; qTotal=0; qStreak=0; qAnswered=false;
-  updateQHeader();
-  document.getElementById('feedbackMsg').textContent='';
-  document.getElementById('feedbackMsg').className='feedback-msg';
-  document.getElementById('quizNext').style.display='none';
-  generateQuestion();
+  qScore=0; qTotal=0; qStreak=0; qBestStreak=0; qAnswered=false;
+  checkDailyAndStart();
+}
+function checkDailyAndStart() {
+  const daily = getDailyCount();
+  document.getElementById('dailyLimitDisplay').textContent = settings.dailyLimit;
+  if (daily >= settings.dailyLimit) {
+    document.getElementById('dailyDoneMsg').style.display = 'block';
+    document.getElementById('quizActive').style.display = 'none';
+  } else {
+    document.getElementById('dailyDoneMsg').style.display = 'none';
+    document.getElementById('quizActive').style.display = 'block';
+    updateQHeader();
+    generateQuestion();
+  }
 }
 function updateQHeader() {
   document.getElementById('qScore').textContent = qScore;
   document.getElementById('qTotal').textContent = qTotal;
-  document.getElementById('qStreak').textContent = qStreak>=3 ? '🔥 ×'+qStreak : '';
+  document.getElementById('qStreak').textContent = qStreak >= 3 ? '🔥 ×'+qStreak : '';
+  const due = NUMBERS.filter(d => d.n >= qRange[0] && d.n <= qRange[1] && srData[d.n] && srData[d.n].nextReview <= Date.now()).length;
+  document.getElementById('srBadge').textContent = due > 0 ? due + ' à réviser' : '';
 }
 function generateQuestion() {
+  if (getDailyCount() >= settings.dailyLimit) { checkDailyAndStart(); return; }
   qAnswered = false;
-  document.getElementById('quizNext').style.display='none';
-  document.getElementById('feedbackMsg').textContent='';
-  document.getElementById('feedbackMsg').className='feedback-msg';
+  document.getElementById('quizNext').style.display = 'none';
+  document.getElementById('feedbackMsg').textContent = '';
+  document.getElementById('feedbackMsg').className = 'feedback-msg';
 
-  const correct = NUMBERS[Math.floor(Math.random()*NUMBERS.length)];
-  const wrongs = NUMBERS.filter(x=>x.n!==correct.n).sort(()=>Math.random()-0.5).slice(0,3);
-  const opts = [...wrongs, correct].sort(()=>Math.random()-0.5);
+  const pool = NUMBERS.filter(d => d.n >= qRange[0] && d.n <= qRange[1]);
+  if (pool.length === 0) return;
+  const correct = pickQuestion(pool);
+  currentQ = correct;
 
-  let qHtml='';
-  if (qType==='num2arabic') {
-    qHtml=`<div class="q-label">Quel symbole arabe correspond à…</div><div class="q-number">${correct.n}</div><div style="font-size:0.75rem;color:var(--muted);margin-top:4px">${correct.fr}</div>`;
-  } else if (qType==='arabic2num') {
-    qHtml=`<div class="q-label">Quel chiffre représente ce symbole ?</div><div class="q-arabic">${correct.ar}</div>`;
-  } else {
-    qHtml=`<div class="q-label">Quel symbole correspond à ce son ?</div><div class="q-phonetic-display">${correct.ph}</div><div style="font-size:0.75rem;color:var(--muted);margin-top:2px">${correct.fr}</div>`;
+  // Build question display
+  let qHtml = '';
+  if (qType === 'arabic2num') {
+    qHtml = `<div class="q-label">Quel chiffre français ?</div><div class="q-arabic">${correct.ar}</div>`;
+  } else if (qType === 'letters2arabic') {
+    qHtml = `<div class="q-label">Quel symbole arabe ?</div><div class="q-arabic-letters">${correct.wr}</div>`;
+  } else if (qType === 'fr2arabic') {
+    qHtml = `<div class="q-label">Quel symbole arabe ?</div><div class="q-fr">${FR[correct.n]||correct.n}</div>`;
+  } else if (qType === 'fr2letters') {
+    qHtml = `<div class="q-label">Écrire en arabe :</div><div class="q-fr">${FR[correct.n]||correct.n}</div><div style="font-size:0.7rem;color:var(--muted);margin-top:4px">(${correct.n})</div>`;
   }
-  document.getElementById('quizQuestion').innerHTML=qHtml;
+  document.getElementById('quizQuestion').innerHTML = qHtml;
 
-  document.getElementById('quizOptions').innerHTML = opts.map(opt => {
-    if (qType==='num2arabic') {
-      return `<button class="q-opt" data-n="${opt.n}" onclick="checkAnswer(${opt.n},${correct.n},this)">
-        <span class="q-opt-arabic">${opt.ar}</span>
-        <span class="q-opt-ph">${opt.ph}</span>
-      </button>`;
-    } else if (qType==='arabic2num') {
-      return `<button class="q-opt" data-n="${opt.n}" onclick="checkAnswer(${opt.n},${correct.n},this)">
-        ${opt.n}<span class="q-opt-ph">${opt.fr}</span>
-      </button>`;
-    } else {
-      return `<button class="q-opt" data-n="${opt.n}" onclick="checkAnswer(${opt.n},${correct.n},this)">
-        <span class="q-opt-arabic">${opt.ar}</span>
-        <span class="q-opt-ph">${opt.n}</span>
-      </button>`;
-    }
-  }).join('');
-
-  markLearned(correct.n);
+  // Build answer area
+  const wrap = document.getElementById('quizOptionsWrap');
+  if (qType === 'fr2letters') {
+    // Input mode
+    wrap.innerHTML = buildInputMode(correct);
+  } else {
+    // MCQ mode
+    const wrongs = pool.filter(x => x.n !== correct.n).sort(() => Math.random()-0.5).slice(0,3);
+    const opts = [...wrongs, correct].sort(() => Math.random()-0.5);
+    wrap.innerHTML = buildMCQ(opts, correct);
+    document.getElementById('quizSubmit') && (document.getElementById('quizSubmit').style.display='none');
+  }
 }
-function checkAnswer(chosen, correct, btn) {
+
+function buildMCQ(opts, correct) {
+  return `<div class="quiz-options">${opts.map(opt => {
+    let inner = '';
+    if (qType === 'arabic2num') {
+      inner = `${opt.n}<span class="q-opt-sub">${FR[opt.n]||''}</span>`;
+    } else if (qType === 'letters2arabic') {
+      inner = `<span class="q-opt-arabic">${opt.ar}</span><span class="q-opt-sub">${opt.n}</span>`;
+    } else if (qType === 'fr2arabic') {
+      inner = `<span class="q-opt-arabic">${opt.ar}</span><span class="q-opt-sub">${opt.n}</span>`;
+    }
+    return `<button class="q-opt" data-n="${opt.n}" onclick="checkMCQ(${opt.n},${correct.n},this)">${inner}</button>`;
+  }).join('')}</div>`;
+}
+
+function buildInputMode(correct) {
+  return `<div class="quiz-input-wrap">
+    <input id="arInput" class="quiz-input-field" type="text" 
+      inputmode="none"
+      placeholder="اكتب هنا…" autocomplete="off" autocorrect="off" spellcheck="false"
+      onkeydown="if(event.key==='Enter')submitInput()">
+    <div style="display:flex;gap:6px;margin-bottom:6px">
+      <button class="draw-btn" style="flex:1;padding:8px" onclick="toggleKbMode()">
+        <span id="kbModeLabel">⌨️ Clavier système</span>
+      </button>
+    </div>
+    <div class="ar-keyboard show" id="arKeyboard"></div>
+    <button class="quiz-submit" id="quizSubmit" style="display:block" onclick="submitInput()">Valider ✓</button>
+  </div>`;
+}
+
+// Arabic virtual keyboard layout
+const AR_ROWS = [
+  ['ض','ص','ث','ق','ف','غ','ع','ه','خ','ح','ج'],
+  ['ش','س','ي','ب','ل','ا','ت','ن','م','ك'],
+  ['ئ','ء','ؤ','ر','لا','ى','ة','و','ز','ظ','ط','ذ','د'],
+  [' ', '⌫']
+];
+
+function renderArabicKeyboard() {
+  const kb = document.getElementById('arKeyboard');
+  if (!kb) return;
+  kb.innerHTML = `
+    <div class="ar-kb-toggle" onclick="toggleKbMode()">
+      Clavier : <span id="kbToggleLabel">${useNativeKb ? 'Système' : 'Virtuel'}</span> (appuyer pour changer)
+    </div>
+    <div class="ar-kb-rows">
+      ${AR_ROWS.map(row => `<div class="ar-kb-row">${row.map(k => {
+        if (k === ' ') return `<button class="ar-key space" onclick="arKeyPress('${k}')">espace</button>`;
+        if (k === '⌫') return `<button class="ar-key wide" onclick="arKeyPress('⌫')">⌫</button>`;
+        return `<button class="ar-key" onclick="arKeyPress('${k}')">${k}</button>`;
+      }).join('')}</div>`).join('')}
+    </div>`;
+  updateKbDisplay();
+}
+
+function toggleKbMode() {
+  useNativeKb = !useNativeKb;
+  updateKbDisplay();
+}
+function updateKbDisplay() {
+  const input = document.getElementById('arInput');
+  const kb = document.getElementById('arKeyboard');
+  if (!input || !kb) return;
+  if (useNativeKb) {
+    input.removeAttribute('inputmode');
+    kb.style.display = 'none';
+    const lbl = document.getElementById('kbModeLabel');
+    if (lbl) lbl.textContent = '⌨️ Passer au clavier virtuel';
+  } else {
+    input.setAttribute('inputmode', 'none');
+    kb.style.display = 'block';
+    const lbl = document.getElementById('kbModeLabel');
+    if (lbl) lbl.textContent = '📱 Passer au clavier système';
+    renderArabicKeyboard();
+  }
+  input.focus();
+}
+function arKeyPress(k) {
+  const input = document.getElementById('arInput');
+  if (!input) return;
+  if (k === '⌫') { input.value = input.value.slice(0, -1); }
+  else { input.value += k; }
+  input.focus();
+}
+
+function checkMCQ(chosen, correct, btn) {
   if (qAnswered) return;
-  qAnswered = true; qTotal++;
+  qAnswered = true;
+  incrementDaily();
+  stats.totalQ++;
+
   document.querySelectorAll('.q-opt').forEach(b => b.classList.add('answered'));
   const fb = document.getElementById('feedbackMsg');
-  if (chosen===correct) {
+  const wasCorrect = chosen === correct;
+
+  if (wasCorrect) {
     btn.classList.add('correct');
     qScore++; qStreak++;
-    fb.textContent = qStreak>=3 ? '🔥 Excellent ! Série de '+qStreak+' !' : '✓ Correct !';
+    if (qStreak > qBestStreak) qBestStreak = qStreak;
+    if (qStreak > stats.bestStreak) { stats.bestStreak = qStreak; }
+    stats.totalCorrect++;
+    fb.textContent = qStreak >= 3 ? '🔥 Excellent ! ×'+qStreak : '✓ Correct !';
     fb.className = 'feedback-msg ok';
   } else {
-    btn.classList.add('wrong');
-    qStreak=0;
-    // highlight correct
+    qStreak = 0;
     document.querySelectorAll('.q-opt').forEach(b => {
-      if (parseInt(b.dataset.n)===correct) b.classList.add('correct');
+      if (parseInt(b.dataset.n) === correct) b.classList.add('correct');
     });
-    const c = NUMBERS.find(x=>x.n===correct);
-    fb.textContent = '✗ Raté — bonne réponse : '+c.ar+' ('+correct+')';
+    const c = NUMBERS.find(x => x.n === correct);
+    fb.textContent = '✗ Raté — réponse : ' + (c ? c.ar + ' (' + correct + ')' : correct);
     fb.className = 'feedback-msg nope';
   }
-  updateQHeader();
-  document.getElementById('quizNext').style.display='block';
-  if (qTotal>=10) setTimeout(showResult, 700);
+  updateSR(chosen === correct ? correct : currentQ.n, wasCorrect);
+  saveState(); updateQHeader(); updateProgress();
+  document.getElementById('quizNext').style.display = 'block';
 }
-function nextQuestion() { generateQuestion(); }
+
+function submitInput() {
+  if (qAnswered || !currentQ) return;
+  const input = document.getElementById('arInput');
+  if (!input) return;
+  const val = input.value.trim();
+  if (!val) return;
+  qAnswered = true;
+  incrementDaily();
+  stats.totalQ++;
+
+  // Normalize: remove spaces for comparison
+  const normalize = s => s.replace(/\s/g,'');
+  const wasCorrect = normalize(val) === normalize(currentQ.wr);
+  const fb = document.getElementById('feedbackMsg');
+  input.classList.add(wasCorrect ? 'correct' : 'wrong');
+
+  if (wasCorrect) {
+    qScore++; qStreak++;
+    if (qStreak > qBestStreak) qBestStreak = qStreak;
+    if (qStreak > stats.bestStreak) stats.bestStreak = qStreak;
+    stats.totalCorrect++;
+    fb.textContent = '✓ Correct !';
+    fb.className = 'feedback-msg ok';
+  } else {
+    qStreak = 0;
+    fb.innerHTML = '✗ Raté — réponse : <span style="font-family:Amiri,serif;font-size:1.2rem;color:var(--teal)">' + currentQ.wr + '</span>';
+    fb.className = 'feedback-msg nope';
+  }
+  const submitBtn = document.getElementById('quizSubmit');
+  if (submitBtn) submitBtn.style.display = 'none';
+
+  updateSR(currentQ.n, wasCorrect);
+  saveState(); updateQHeader(); updateProgress();
+  document.getElementById('quizNext').style.display = 'block';
+}
+
+function nextQuestion() {
+  if (getDailyCount() >= settings.dailyLimit) { checkDailyAndStart(); return; }
+  if (qTotal > 0 && qTotal % 10 === 0) { showResult(); return; }
+  generateQuestion();
+}
 function showResult() {
-  const pct=Math.round((qScore/qTotal)*100);
+  const pct = qTotal > 0 ? Math.round((qScore/qTotal)*100) : 0;
   document.getElementById('resultEmoji').textContent = pct>=80?'🌟':pct>=50?'👍':'💪';
   document.getElementById('resultScore').textContent = qScore+' / '+qTotal+' correctes';
-  document.getElementById('resultSub').textContent = pct>=80?'Excellent travail !':pct>=50?'Bon effort, continue !':'Continue à pratiquer !';
+  document.getElementById('resultSub').textContent =
+    (pct>=80?'Excellent travail !':pct>=50?'Bon effort, continue !':'Continue à pratiquer !')
+    + (qBestStreak>=3 ? '\nMeilleure série : 🔥 ×'+qBestStreak : '');
   document.getElementById('resultOverlay').classList.add('show');
 }
 function closeResult() {
   document.getElementById('resultOverlay').classList.remove('show');
-  initQuiz();
+  qScore=0; qTotal=0; qStreak=0; qBestStreak=0;
+  checkDailyAndStart();
 }
 
-// ===================== DRAW =====================
+// =====================================================================
+// SETTINGS
+// =====================================================================
+function changeDailyLimit(delta) {
+  settings.dailyLimit = Math.max(5, Math.min(100, settings.dailyLimit + delta));
+  document.getElementById('dailyLimitVal').textContent = settings.dailyLimit;
+  saveState(); updateDailyBar();
+}
+function renderSettings() {
+  const mastered = NUMBERS.filter(d => srData[d.n] && srData[d.n].level >= 3).length;
+  document.getElementById('statTotal').textContent = stats.totalQ;
+  document.getElementById('statCorrect').textContent = stats.totalCorrect;
+  document.getElementById('statStreak').textContent = stats.bestStreak;
+  document.getElementById('statMastered').textContent = mastered;
+  document.getElementById('dailyLimitVal').textContent = settings.dailyLimit;
+
+  // SR breakdown
+  const levels = [0,1,2,3,4];
+  const labels = ['Nouveau','Vu','En cours','Connu','Maîtrisé'];
+  const colors = ['var(--muted)','var(--gold)','var(--gold2)','var(--teal)','#5af5a0'];
+  const counts = levels.map(l => NUMBERS.filter(d => (srData[d.n]||defaultSR(d.n)).level === l).length);
+  document.getElementById('srProgress').innerHTML = levels.map((l,i) =>
+    `<div style="display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--border)">
+      <div style="width:10px;height:10px;border-radius:50%;background:${colors[i]};flex-shrink:0"></div>
+      <span style="font-size:0.75rem;color:var(--text);flex:1">${labels[i]}</span>
+      <span style="font-size:0.8rem;font-weight:700;color:${colors[i]}">${counts[i]}</span>
+    </div>`
+  ).join('');
+}
+function confirmReset() {
+  if (confirm('Réinitialiser toute la progression ? Cette action est irréversible.')) {
+    localStorage.clear();
+    location.reload();
+  }
+}
+
+// =====================================================================
+// DRAW
+// =====================================================================
+let drawOrderList = [];
+let drawPos = 0;
+let strokeSize = 6;
+let strokeColor = '#e8b84b';
+let isDrawing = false;
+let lastX = 0, lastY = 0;
+let showGuide = true;
+
 function initDraw() {
-  drawOrderList = NUMBERS.map((_,i)=>i).sort(()=>Math.random()-0.5);
-  drawPos=0;
+  drawOrderList = [...NUMBERS].sort(() => Math.random() - 0.5);
+  drawPos = 0;
   setupCanvas();
   renderDrawTarget();
 }
 function renderDrawTarget() {
-  const d = NUMBERS[drawOrderList[drawPos % drawOrderList.length]];
-  document.getElementById('drawTarget').innerHTML=`
+  const d = drawOrderList[drawPos % drawOrderList.length];
+  document.getElementById('drawTarget').innerHTML = `
     <div class="draw-target-arabic">${d.ar}</div>
+    <div class="draw-target-letters">${d.wr}</div>
     <div class="draw-target-num">${d.n}</div>
-    <div class="draw-target-ph">${d.ph}</div>
-    <div class="draw-target-fr">${d.fr}</div>
-  `;
-  document.getElementById('guideChar').textContent=d.ar;
+    <div class="draw-target-fr">${FR[d.n]||''}</div>`;
+  document.getElementById('guideChar').textContent = d.ar;
   clearCanvas();
-  markLearned(d.n);
 }
 function nextDrawTarget() { drawPos++; renderDrawTarget(); }
 
 function setupCanvas() {
-  const canvas=document.getElementById('drawCanvas');
-  const dpr=window.devicePixelRatio||1;
-  const w=canvas.offsetWidth||448;
-  canvas.width=w*dpr; canvas.height=240*dpr;
-  const ctx=canvas.getContext('2d'); ctx.scale(dpr,dpr);
-
-  // Prevent duplicate listeners by cloning
-  const nc=canvas.cloneNode(true);
-  canvas.parentNode.replaceChild(nc,canvas);
-  const c=document.getElementById('drawCanvas');
-  c.addEventListener('touchstart',e=>{e.preventDefault();startDraw(e.touches[0]);},{passive:false});
-  c.addEventListener('touchmove',e=>{e.preventDefault();doDraw(e.touches[0]);},{passive:false});
-  c.addEventListener('touchend',()=>endDraw());
-  c.addEventListener('mousedown',e=>startDraw(e));
-  c.addEventListener('mousemove',e=>doDraw(e));
-  c.addEventListener('mouseup',()=>endDraw());
-  c.addEventListener('mouseleave',()=>endDraw());
+  const canvas = document.getElementById('drawCanvas');
+  const dpr = window.devicePixelRatio || 1;
+  const w = canvas.offsetWidth || 448;
+  canvas.width = w * dpr; canvas.height = 230 * dpr;
+  const ctx = canvas.getContext('2d'); ctx.scale(dpr, dpr);
+  const nc = canvas.cloneNode(true);
+  canvas.parentNode.replaceChild(nc, canvas);
+  const c = document.getElementById('drawCanvas');
+  c.addEventListener('touchstart', e=>{e.preventDefault();startDraw(e.touches[0]);},{passive:false});
+  c.addEventListener('touchmove', e=>{e.preventDefault();doDraw(e.touches[0]);},{passive:false});
+  c.addEventListener('touchend', ()=>endDraw());
+  c.addEventListener('mousedown', e=>startDraw(e));
+  c.addEventListener('mousemove', e=>doDraw(e));
+  c.addEventListener('mouseup', ()=>endDraw());
+  c.addEventListener('mouseleave', ()=>endDraw());
 }
 function getPos(e) {
-  const c=document.getElementById('drawCanvas');
-  const r=c.getBoundingClientRect();
-  return {x:e.clientX-r.left, y:e.clientY-r.top};
+  const c = document.getElementById('drawCanvas');
+  const r = c.getBoundingClientRect();
+  return { x: e.clientX - r.left, y: e.clientY - r.top };
 }
 function startDraw(e) {
-  isDrawing=true;
-  const {x,y}=getPos(e); lastX=x; lastY=y;
-  document.querySelector('.canvas-guide').style.opacity='0';
+  isDrawing = true;
+  const {x,y} = getPos(e); lastX=x; lastY=y;
+  document.querySelector('.canvas-guide').style.opacity = '0';
 }
 function doDraw(e) {
   if (!isDrawing) return;
-  const c=document.getElementById('drawCanvas');
-  const ctx=c.getContext('2d');
-  const {x,y}=getPos(e);
+  const c = document.getElementById('drawCanvas');
+  const ctx = c.getContext('2d');
+  const {x,y} = getPos(e);
   ctx.beginPath(); ctx.moveTo(lastX,lastY); ctx.lineTo(x,y);
-  ctx.strokeStyle=strokeColor; ctx.lineWidth=strokeSize;
-  ctx.lineCap='round'; ctx.lineJoin='round'; ctx.stroke();
+  ctx.strokeStyle = strokeColor; ctx.lineWidth = strokeSize;
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke();
   lastX=x; lastY=y;
 }
-function endDraw() { isDrawing=false; }
+function endDraw() { isDrawing = false; }
 function clearCanvas() {
-  const c=document.getElementById('drawCanvas');
-  c.getContext('2d').clearRect(0,0,c.width,c.height);
-  if (showGuide) document.querySelector('.canvas-guide').style.opacity='1';
+  const c = document.getElementById('drawCanvas');
+  c.getContext('2d').clearRect(0, 0, c.width, c.height);
+  if (showGuide) document.querySelector('.canvas-guide').style.opacity = '1';
 }
 function toggleGuide() {
-  showGuide=!showGuide;
-  document.querySelector('.canvas-guide').style.opacity=showGuide?'1':'0';
+  showGuide = !showGuide;
+  document.querySelector('.canvas-guide').style.opacity = showGuide ? '1' : '0';
 }
-function setStroke(size,el) {
-  strokeSize=size;
-  document.querySelectorAll('.stroke-opt').forEach(e=>e.classList.remove('active'));
+function setStroke(size, el) {
+  strokeSize = size;
+  document.querySelectorAll('.stroke-opt').forEach(e => e.classList.remove('active'));
   el.classList.add('active');
 }
-function setColor(color,el) {
-  strokeColor=color;
-  document.querySelectorAll('.color-dot').forEach(e=>e.classList.remove('active'));
+function setColor(color, el) {
+  strokeColor = color;
+  document.querySelectorAll('.color-dot').forEach(e => e.classList.remove('active'));
   el.classList.add('active');
 }
 
-// ===================== INIT =====================
+// =====================================================================
+// INIT
+// =====================================================================
+loadState();
 renderTable();
 initFlash();
 initQuiz();
+updateProgress();
+updateDailyBar();
 
-window.addEventListener('resize',()=>{
+window.addEventListener('resize', () => {
   if (document.getElementById('sec-draw').classList.contains('active')) setupCanvas();
 });
 </script>
